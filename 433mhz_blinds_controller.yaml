@@ -1,0 +1,183 @@
+esphome:
+  name: blind-rf-bridge
+  # on_boot:
+  #   priority: -10
+  #   then:
+  #     - cc1101.begin_rx: cc1101_radio
+
+esp32:
+  board: esp32-s3-devkitc-1
+  variant: esp32s3
+  framework:
+    type: esp-idf
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+logger:
+  level: INFO
+  # hardware_uart: UART0
+
+spi:
+  clk_pin: GPIO12
+  miso_pin: GPIO13
+  mosi_pin: GPIO11
+
+cc1101:
+  id: cc1101_radio
+  cs_pin: GPIO10
+  frequency: 433.92MHz
+  # filter_bandwidth: 58kHz
+  # max_lna_gain: 7.4dB
+  # rx_attenuation: 6dB
+  # magn_target: 33dB
+
+remote_transmitter:
+  pin: GPIO4
+  carrier_duty_percent: 100%
+  non_blocking: true
+  on_transmit:
+    then:
+      - cc1101.begin_tx: cc1101_radio
+
+# remote_receiver:
+#   pin: GPIO5 # CC1101 GDO2 (Purple wire)
+#   dump:
+#     - dooya
+#   tolerance: 50%
+#   filter: 200us
+#   idle: 8ms
+
+cover:
+  - platform: template
+    name: "Bedroom Window"
+    assumed_state: true
+    open_action:
+      - remote_transmitter.transmit_dooya:
+          id: 0x0066FD1D
+          channel: 241
+          button: 1
+          check: 1
+          repeat: { times: 8, wait_time: 5ms }
+    stop_action:
+      - remote_transmitter.transmit_dooya:
+          id: 0x0066FD1D
+          channel: 241
+          button: 5
+          check: 5
+          repeat: { times: 8, wait_time: 5ms }
+    close_action:
+      - remote_transmitter.transmit_dooya:
+          id: 0x0066FD1D
+          channel: 241
+          button: 3
+          check: 3
+          repeat: { times: 8, wait_time: 5ms }
+
+  - platform: template
+    name: "Bedroom Door"
+    assumed_state: true
+    open_action:
+      - remote_transmitter.transmit_dooya:
+          id: 0x0066FD1D
+          channel: 242
+          button: 1
+          check: 1
+          repeat: { times: 8, wait_time: 5ms }
+    stop_action:
+      - remote_transmitter.transmit_dooya:
+          id: 0x0066FD1D
+          channel: 242
+          button: 5
+          check: 5
+          repeat: { times: 8, wait_time: 5ms }
+    close_action:
+      - remote_transmitter.transmit_dooya:
+          id: 0x0066FD1D
+          channel: 242
+          button: 3
+          check: 3
+          repeat: { times: 8, wait_time: 5ms }
+
+  - platform: template
+    name: "Living Room Door"
+    assumed_state: true
+    open_action:
+      - remote_transmitter.transmit_dooya:
+          id: 0x0066FD1D
+          channel: 243
+          button: 1
+          check: 1
+          repeat: { times: 8, wait_time: 5ms }
+    stop_action:
+      - remote_transmitter.transmit_dooya:
+          id: 0x0066FD1D
+          channel: 243
+          button: 5
+          check: 5
+          repeat: { times: 8, wait_time: 5ms }
+    close_action:
+      - remote_transmitter.transmit_dooya:
+          id: 0x0066FD1D
+          channel: 243
+          button: 3
+          check: 3
+          repeat: { times: 8, wait_time: 5ms }
+
+  - platform: template
+    name: "Living Room Window"
+    assumed_state: true
+    open_action:
+      - remote_transmitter.transmit_dooya:
+          id: 0x0066FD1D
+          channel: 244
+          button: 1
+          check: 1
+          repeat: { times: 8, wait_time: 5ms }
+    stop_action:
+      - remote_transmitter.transmit_dooya:
+          id: 0x0066FD1D
+          channel: 244
+          button: 5
+          check: 5
+          repeat: { times: 8, wait_time: 5ms }
+    close_action:
+      - remote_transmitter.transmit_dooya:
+          id: 0x0066FD1D
+          channel: 244
+          button: 3
+          check: 3
+          repeat: { times: 8, wait_time: 5ms }
+
+  - platform: template
+    name: "All Blinds"
+    assumed_state: true
+    open_action:
+      - remote_transmitter.transmit_dooya:
+          id: 0x0066FD1D
+          channel: 240
+          button: 1
+          check: 1
+          repeat: { times: 8, wait_time: 5ms }
+    stop_action:
+      - remote_transmitter.transmit_dooya:
+          id: 0x0066FD1D
+          channel: 240
+          button: 5
+          check: 5
+          repeat: { times: 8, wait_time: 5ms }
+    close_action:
+      - remote_transmitter.transmit_dooya:
+          id: 0x0066FD1D
+          channel: 240
+          button: 3
+          check: 3
+          repeat: { times: 8, wait_time: 5ms }
